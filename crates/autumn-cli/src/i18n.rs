@@ -965,7 +965,7 @@ fn i18n_is_configured(root: &Path, profile: Option<&str>, selected_input: &str) 
 
     // `autumn-<env>.toml` overlay. The runtime loads only the FIRST existing
     // override file in `profile_override_file_lookup_names` order and `break`s
-    // (see `AutumnConfig::load_with_env` in `autumn/src/config.rs`), so only
+    // (see `AutumnConfig::load_with_env` in `crates/autumn-web/src/config.rs`), so only
     // that file's `[i18n]` table participates. Consulting later aliases here
     // would let an *unloaded* file's `[i18n]` falsely report i18n as configured
     // (e.g. `autumn-production.toml` when `autumn-prod.toml` already won).
@@ -1000,7 +1000,7 @@ fn profile_lookup_names(profile: &str) -> Vec<&str> {
 }
 
 /// Ordered `autumn-<name>.toml` override-file lookup names, mirroring the
-/// runtime `profile_override_file_lookup_names` in `autumn/src/config.rs`
+/// runtime `profile_override_file_lookup_names` in `crates/autumn-web/src/config.rs`
 /// exactly. The runtime loads only the FIRST existing file in this order (then
 /// `break`s), and the order prefers the explicitly-selected spelling — so under
 /// `AUTUMN_ENV=prod` an `autumn-prod.toml` wins over `autumn-production.toml`,

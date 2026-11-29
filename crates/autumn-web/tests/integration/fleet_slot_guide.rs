@@ -2,7 +2,7 @@
 //! facts: slot keys, held connections and the open-file budget. The behaviour
 //! behind each claim has a test in `db`, `db::fleet`, `config` and `sharding`.
 
-const GUIDE: &str = include_str!("../../../docs/guide/sqlite-fleet.md");
+const GUIDE: &str = include_str!("../../../../docs/guide/sqlite-fleet.md");
 
 /// The text under `heading`, up to the next heading of the same or a higher
 /// level. A `#` line in a code fence is not a heading.

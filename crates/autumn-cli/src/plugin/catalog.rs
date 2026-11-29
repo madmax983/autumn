@@ -185,7 +185,7 @@ pub const FIRST_PARTY: &[CatalogEntry] = &[
         mount_arg: "autumn_search::SearchPlugin",
         constructor: "SearchPlugin::new(",
         // The Postgres engine bootstraps its schema at runtime with
-        // `CREATE TABLE IF NOT EXISTS` (`autumn-search/src/postgres.rs`)
+        // `CREATE TABLE IF NOT EXISTS` (`crates/autumn-search/src/postgres.rs`)
         // rather than through `diesel_migrations`, so nothing is recorded in
         // `__diesel_schema_migrations` — but the tables are still the
         // plugin's, and still there after it is unwired.
@@ -322,15 +322,15 @@ mod tests {
     /// it if it were listed. `every_excluded_member_is_unpublishable_or_core`
     /// below keeps that from becoming a way to hide a real plugin.
     const NON_PLUGIN_MEMBERS: &[&str] = &[
-        "autumn",
-        "autumn-macros",
-        "autumn-macros-model",
-        "autumn-macros-repository",
-        "autumn-macros-support",
-        "autumn-cli",
-        "autumn-schema-core",
-        "autumn-edge",
-        "autumn-plugin-reference",
+        "crates/autumn-web",
+        "crates/autumn-macros",
+        "crates/autumn-macros-model",
+        "crates/autumn-macros-repository",
+        "crates/autumn-macros-support",
+        "crates/autumn-cli",
+        "crates/autumn-schema-core",
+        "crates/autumn-edge",
+        "crates/autumn-plugin-reference",
         // The maintainer task runner (`cargo xtask`); `publish = false`.
         "xtask",
     ];
@@ -338,14 +338,14 @@ mod tests {
     /// Crates in [`NON_PLUGIN_MEMBERS`] that ARE published, and so are excluded
     /// for being core rather than for being uninstallable.
     const PUBLISHED_NON_PLUGIN_MEMBERS: &[&str] = &[
-        "autumn",
-        "autumn-macros",
-        "autumn-macros-model",
-        "autumn-macros-repository",
-        "autumn-macros-support",
-        "autumn-cli",
-        "autumn-schema-core",
-        "autumn-edge",
+        "crates/autumn-web",
+        "crates/autumn-macros",
+        "crates/autumn-macros-model",
+        "crates/autumn-macros-repository",
+        "crates/autumn-macros-support",
+        "crates/autumn-cli",
+        "crates/autumn-schema-core",
+        "crates/autumn-edge",
     ];
 
     /// The exclusion list above is the one way a genuinely installable
@@ -357,6 +357,7 @@ mod tests {
     fn every_excluded_member_is_unpublishable_or_core() {
         let workspace = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .parent()
+            .and_then(std::path::Path::parent)
             .expect("workspace root");
         for member in NON_PLUGIN_MEMBERS {
             if PUBLISHED_NON_PLUGIN_MEMBERS.contains(member) {
@@ -389,6 +390,7 @@ mod tests {
     fn catalog_covers_every_first_party_plugin_in_the_workspace() {
         let workspace = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .parent()
+            .and_then(std::path::Path::parent)
             .expect("workspace root");
         let manifest = std::fs::read_to_string(workspace.join("Cargo.toml")).expect("manifest");
         let table: toml::Table = toml::from_str(&manifest).expect("parse workspace manifest");
@@ -399,10 +401,10 @@ mod tests {
         let expected: Vec<String> = members
             .iter()
             .filter_map(toml::Value::as_str)
-            // Top-level crates only: `examples/*`, `benchmarks/*` and
+            // Crates in `crates/` only: `examples/*`, `benchmarks/*` and
             // `example-e2e` are apps, not plugin crates.
-            .filter(|member| !member.contains('/') && *member != "example-e2e")
             .filter(|member| !NON_PLUGIN_MEMBERS.contains(member))
+            .filter_map(|member| member.strip_prefix("crates/"))
             .map(std::borrow::ToOwned::to_owned)
             .collect();
         assert!(
@@ -426,9 +428,13 @@ mod tests {
     fn catalog_entries_match_their_crate_manifests() {
         let workspace = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .parent()
+            .and_then(std::path::Path::parent)
             .expect("workspace root");
         for entry in FIRST_PARTY {
-            let manifest = workspace.join(entry.crate_name).join("Cargo.toml");
+            let manifest = workspace
+                .join("crates")
+                .join(entry.crate_name)
+                .join("Cargo.toml");
             let content = std::fs::read_to_string(&manifest)
                 .unwrap_or_else(|e| panic!("{}: {e}", manifest.display()));
             let table: toml::Table = toml::from_str(&content).expect("parse manifest");

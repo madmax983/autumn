@@ -4349,9 +4349,9 @@ fn detect_dependencies_autumn_web_source(existing: &str) -> Option<String> {
     }
 
     // Not found under the literal key -- check for a renamed dep, e.g.
-    // `aw = { package = "autumn-web", path = "../autumn" }` or its
+    // `aw = { package = "autumn-web", path = "../autumn-web" }` or its
     // dotted-key equivalent `aw.package = "autumn-web"` / `aw.path =
-    // "../autumn"`. `ensure_autumn_web_feature_status_in_section` already
+    // "../autumn-web"`. `ensure_autumn_web_feature_status_in_section` already
     // mirrors both shapes for `[dependencies]`; the source-detection path
     // needs the same coverage, else it silently drops the alias's
     // path/git/workspace source and falls back to a mismatched crates.io
@@ -4403,7 +4403,7 @@ fn detect_dependencies_autumn_web_source(existing: &str) -> Option<String> {
             continue;
         };
         // Dotted form: autumn_web.package = "autumn-web" /
-        // autumn_web.path = "../autumn" / etc. Trim both TOML quote forms
+        // autumn_web.path = "../autumn-web" / etc. Trim both TOML quote forms
         // -- Cargo accepts `package = 'autumn-web'` identically to a
         // double-quoted value.
         if sub == "package" && val_code.trim_matches(['"', '\'']) == "autumn-web" {
@@ -10141,11 +10141,11 @@ pub struct Comment {
     #[test]
     fn dev_dependency_test_support_mirrors_aliased_path_source() {
         // Regression test (Codex review, #1023): a renamed dep such as `autumn_web = {
-        // package = "autumn-web", path = "../autumn" }` was not recognized at all — the
+        // package = "autumn-web", path = "../autumn-web" }` was not recognized at all — the
         // detector matched only the literal `autumn-web` key, so it fell back to a
         // mismatched crates.io version. `cargo metadata --offline` confirms Cargo unifies
         // dependency sources by package name, here "autumn-web", not by the local alias
-        // key, so an unaliased `autumn-web = { path = "../autumn", ... }` dev-dependency,
+        // key, so an unaliased `autumn-web = { path = "../autumn-web", ... }` dev-dependency,
         // mirroring the source rather than the alias, resolves to the identical node as
         // the aliased `[dependencies]` entry.
         let cargo = "[package]\nname=\"x\"\n\n[dependencies]\nautumn_web = { package = \"autumn-web\", path = \"../autumn\" }\n";
@@ -10266,7 +10266,7 @@ pub struct Comment {
         // inline-table (`autumn_web = { package = "autumn-web", ... }`) and subtable
         // (`[dependencies.autumn_web]`) alias shapes, but not Cargo's dotted
         // renamed-dependency form — `autumn_web.package = "autumn-web"` plus
-        // `autumn_web.path = "../autumn"` on separate lines. The alias-detection branch
+        // `autumn_web.path = "../autumn-web"` on separate lines. The alias-detection branch
         // split on the key's dot and compared the whole `autumn_web.package` string
         // against `autumn_web`, so it never matched and fell through to a mismatched
         // crates.io version. `cargo metadata --offline` confirms two different paths for

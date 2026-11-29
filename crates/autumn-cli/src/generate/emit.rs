@@ -1806,7 +1806,7 @@ pub fn crate_reference_markers(crate_name: &str) -> Vec<String> {
 fn autumn_web_feature_markers(feature: &str) -> &'static [&'static str] {
     match feature {
         // `maud` and `htmx` are in autumn-web's own `default = [...]` feature set (see
-        // `autumn/Cargo.toml`), so a project's default-features dependency already
+        // `crates/autumn-web/Cargo.toml`), so a project's default-features dependency already
         // carries them regardless of any generator. Removing the explicit `features =
         // [...]` entry therefore never disables the capability, and a project-wide
         // marker check would wrongly treat autumn's own default-feature boilerplate —
@@ -1847,7 +1847,7 @@ fn autumn_web_feature_markers(feature: &str) -> &'static [&'static str] {
         // Bare `Multipart`, not `extract::Multipart`, so the marker also catches a
         // hand-written route that pulls the extractor in through `use
         // autumn_web::prelude::*;` and names it unqualified. The prelude re-exports
-        // `Multipart` (`autumn/src/prelude.rs`), so such a route contains neither
+        // `Multipart` (`crates/autumn-web/src/prelude.rs`), so such a route contains neither
         // `extract::Multipart` nor any storage path, and the narrower marker would let
         // `destroy` wrongly strip the feature. This still matches the fully-qualified
         // `autumn_web::extract::Multipart` the scaffold emits and any `use

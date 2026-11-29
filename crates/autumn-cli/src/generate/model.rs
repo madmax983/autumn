@@ -1843,7 +1843,7 @@ const PRELUDE_TYPE_NAMES: &[&str] = &["String", "Vec", "Option", "Result", "Box"
 /// `{Pascal}DraftExt`, `{Pascal}Preload`, `{Pascal}Associations`,
 /// `{Pascal}Factory` (all from `#[model]`; the preload/associations/factory
 /// scaffolding is always emitted, even for a model with no associations —
-/// see `autumn-macros/src/model.rs`), `{Pascal}Repository`/
+/// see `crates/autumn-macros/src/model.rs`), `{Pascal}Repository`/
 /// `Pg{Pascal}Repository` (from `#[repository]`, which `generate scaffold`
 /// always adds on top of the model), and `DecodedForm` (the scaffold's form
 /// struct). A silent collision would produce a duplicate-type-definition
@@ -4166,7 +4166,7 @@ mod tests {
     #[test]
     fn enum_field_name_colliding_with_preload_associations_or_factory_is_rejected() {
         // The `#[model]` macro always emits `{Pascal}Preload`, `{Pascal}Associations`,
-        // and `{Pascal}Factory` (autumn-macros/src/model.rs), even for a model
+        // and `{Pascal}Factory` (crates/autumn-macros/src/model.rs), even for a model
         // with no associations — a field that pascalizes to one of these on
         // model `Post` must be rejected, not just the shorter, already-covered
         // companion names.

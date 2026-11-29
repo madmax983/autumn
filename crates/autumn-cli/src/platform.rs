@@ -12,7 +12,7 @@
 //! 2. Tier 2 commands fail fast on Windows through
 //!    [`tier_two_windows_error`], naming the policy and the doc.
 //! 3. `docs/guide/platform-support.md` is bound to this table by a parity test
-//!    (`autumn-cli/tests/integration/platform_support_policy.rs`), so the
+//!    (`crates/autumn-cli/tests/integration/platform_support_policy.rs`), so the
 //!    published policy cannot drift from the shipped behaviour.
 //!
 //! Adding a command to the CLI does not require adding it here. Adding a
@@ -275,7 +275,7 @@ mod tests {
         // local-only — config grading, unit rendering, and a portable TCP
         // reachability probe — so they are Tier 1, and refusing them would both
         // be untrue and remove the only way a Windows developer can validate a
-        // deploy config before switching to WSL2. `autumn-cli/src/deploy.rs`
+        // deploy config before switching to WSL2. `crates/autumn-cli/src/deploy.rs`
         // draws the same line in `reaches_a_remote_host`.
         assert_eq!(
             tier_for("autumn deploy check / plan"),

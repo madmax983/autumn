@@ -15,7 +15,7 @@ name = "seed"
 path = "src/bin/seed.rs"
 
 [dependencies]
-autumn-web = { path = "../../../autumn" }
+autumn-web = { path = "../../../crates/autumn-web" }
 chrono = { version = "0.4", features = ["serde"] }
 diesel = { version = "2", features = ["postgres", "chrono"] }
 diesel-async = { version = "0.9", features = ["postgres"] }

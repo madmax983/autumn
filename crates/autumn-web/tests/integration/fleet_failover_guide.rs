@@ -6,7 +6,7 @@
 
 use autumn_web::config::{FleetOwnershipConfig, ReplicationConfig};
 
-const GUIDE: &str = include_str!("../../../docs/guide/sqlite-fleet.md");
+const GUIDE: &str = include_str!("../../../../docs/guide/sqlite-fleet.md");
 
 /// The level of a markdown heading line, or `None` for another line.
 fn heading_level(line: &str) -> Option<usize> {
