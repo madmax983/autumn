@@ -475,6 +475,12 @@ For a narrative tour of this release, see the
   turns off SNS verification on the SES endpoints of one router, for tests that
   post unsigned fixtures (#3781).
 
+- **tenancy:** a `tenant_scoped` model can declare `tenant_id: TenantId` (or
+  `Option<TenantId>`) in place of `String`. Insert stamping, hook drafts,
+  bulk writes, preload, version history, `ledgered` and `#[searchable]` all
+  accept it. A `String` field still compiles. The `saas` and `teams`
+  templates and examples now declare `TenantId`. See ADR 0057.
+
 ### Changed
 
 - **app:** an app may register no `.routes()` handlers. `run()` and
@@ -579,6 +585,13 @@ For a narrative tour of this release, see the
   QUIC retry) before the handshake, not only under load. A new connection
   takes one more round trip. A client that asks for a protocol the node does
   not serve now gets the error at once, not after its idle timeout.
+
+- [no-plugin] **plugin-sandbox, autumn-edge:** the WebAssembly interpreter is now wasmi
+  2.0.6 (was 0.40). It carries the upstream memory-safety and miscompilation
+  fixes of the 2.x line. Both hosts compile every function at load, so fuel
+  counts stay equal across requests. A module that imports an unknown host
+  function is still refused at load; the error now names it as
+  `(module,name)` instead of `module::name`.
 
 ### Deprecated
 
